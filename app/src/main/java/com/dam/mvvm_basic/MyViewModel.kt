@@ -1,6 +1,7 @@
 package com.dam.mvvm_basic
 
 import android.util.Log
+import androidx.compose.runtime.collectAsState
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.delay
@@ -16,6 +17,8 @@ class MyViewModel(): ViewModel() {
     // usamos LiveData para que la IU se actualice
     // patron de diseño observer
     val estadoActual = MutableStateFlow(Estados.INICIO)
+    val currentEstadoAuxiliar = MutableStateFlow(EstadosAuxiliares.AUX1)
+
 
     // este va a ser nuestra lista para la secuencia random
     // usamos mutable, ya que la queremos modificar
@@ -31,11 +34,13 @@ class MyViewModel(): ViewModel() {
      * crear entero random
      */
     fun crearRandom() {
+        currentEstadoAuxiliar.value = EstadosAuxiliares.AUX2
         // cambiamos estado, por lo tanto la IU se actualiza
         estadoActual.value = Estados.GENERANDO
         _numbers.value = (0..3).random()
         //Cambiamos el estado auxiliar, que será quien ejecute la currutina
-        Datos.currentEstadoAuxiliar.value = EstadosAuxiliares.AUX2
+
+
         Log.d(TAG_LOG, "creamos random ${_numbers.value} - Estado: ${estadoActual.value}")
         actualizarNumero(_numbers.value)
     }
@@ -57,6 +62,7 @@ class MyViewModel(): ViewModel() {
         return if (ordinal == Datos.numero) {
             Log.d(TAG_LOG, "es correcto")
             estadoActual.value = Estados.INICIO
+            currentEstadoAuxiliar.value = EstadosAuxiliares.AUX3
             Log.d(TAG_LOG, "GANAMOS - Estado: ${estadoActual.value}")
             //lanzamos estados auxiliares en paralelo
             estadosAuxiliares("Ganador")
@@ -64,6 +70,7 @@ class MyViewModel(): ViewModel() {
         } else {
             Log.d(TAG_LOG, "no es correcto")
             estadoActual.value = Estados.ADIVINANDO
+            currentEstadoAuxiliar.value = EstadosAuxiliares.AUX1
             Log.d(TAG_LOG, "otro intento - Estado: ${estadoActual.value}")
             //lanzamos estados auxiliares en paralelo
             estadosAuxiliares("Fallo")
@@ -95,10 +102,15 @@ class MyViewModel(): ViewModel() {
 
     fun cuentaAtras(){
         viewModelScope.launch {
-            for (i in 5..1){
+            for (i in 1..5){
                 Datos.numeroCuentaAtras.value = i
-
+                delay(1000)
             }
+            Datos.numeroCuentaAtras.value = 0
+            if(estadoActual.value == Estados.ADIVINANDO){
+                estadoActual.value = Estados.INICIO
+            }
+
         }
     }
 

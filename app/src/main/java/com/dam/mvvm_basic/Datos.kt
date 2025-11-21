@@ -13,7 +13,6 @@ object Datos {
 
     var numeroCuentaAtras = MutableStateFlow(0)
 
-    var currentEstadoAuxiliar = MutableStateFlow(EstadosAuxiliares.AUX1)
 }
 
 /**
@@ -50,12 +49,10 @@ enum class Estados(val start_activo: Boolean, val boton_activo: Boolean) {
  */
 enum class EstadosAuxiliares(val txt: String, val funcionLambda: (viewModel: MyViewModel) -> Unit) {
     AUX1(txt = "aux1",funcionLambda={
-            viewModel ->
-        Log.d("Estado auxiliar","Esperando")
+            viewModel -> viewModel.estadoActual.value =Estados.INICIO
     }),
     AUX2(txt = "aux2", funcionLambda={
             viewModel -> viewModel.cuentaAtras()}),
     AUX3(txt = "aux3",  funcionLambda = {
-        viewModel ->
-        Log.d("Estado auxiliar","Esperando")})
+        Log.d("Estado auxiliar","Acertaste")})
 }
