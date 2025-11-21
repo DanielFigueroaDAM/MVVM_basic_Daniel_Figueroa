@@ -49,10 +49,10 @@ enum class Estados(val start_activo: Boolean, val boton_activo: Boolean) {
  */
 enum class EstadosAuxiliares(val txt: String, val funcionLambda: (viewModel: MyViewModel) -> Unit) {
     AUX1(txt = "aux1",funcionLambda={
-            viewModel -> viewModel.estadoActual.value =Estados.INICIO
+        Log.d("Estado auxiliar","estoy en el inicio")
     }),
     AUX2(txt = "aux2", funcionLambda={
-            viewModel -> viewModel.cuentaAtras()}),
+            viewModel -> viewModel.cuentaAtras()}), //la lamda se encarga de hacer la cuenta atrás
     AUX3(txt = "aux3",  funcionLambda = {
         Log.d("Estado auxiliar","Acertaste")})
 }

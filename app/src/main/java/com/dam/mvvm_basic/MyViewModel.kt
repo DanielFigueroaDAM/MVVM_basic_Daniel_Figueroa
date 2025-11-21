@@ -100,16 +100,23 @@ class MyViewModel(): ViewModel() {
         }
     }
 
-    fun cuentaAtras(){
+    fun cuentaAtras(){ // La cuenta atras es llamada por una lamda
         viewModelScope.launch {
-            for (i in 1..5){
+            for (i in 5 downTo 1){ // aqui se realiza la cuenta atras
                 Datos.numeroCuentaAtras.value = i
                 delay(1000)
             }
             Datos.numeroCuentaAtras.value = 0
             if(estadoActual.value == Estados.ADIVINANDO){ // En el caso que siga sin acertar vuelve al inicio
                 estadoActual.value = Estados.INICIO
+            } else if(estadoActual.value == Estados.INICIO){
+                // cambiamos al estado auxiliar para que muestre el mensaje de victoria en log
+                currentEstadoAuxiliar.value = EstadosAuxiliares.AUX3
+                currentEstadoAuxiliar.value.funcionLambda(this@MyViewModel)
+                currentEstadoAuxiliar.value = EstadosAuxiliares.AUX1 // volvemos al primer estado
+
             }
+
 
         }
     }
