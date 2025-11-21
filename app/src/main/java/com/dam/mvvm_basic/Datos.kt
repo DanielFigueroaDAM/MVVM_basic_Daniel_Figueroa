@@ -1,6 +1,8 @@
 package com.dam.mvvm_basic
 
+import android.util.Log
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.toLowerCase
 
 /**
  * Clase para almacenar los datos del juego
@@ -41,8 +43,14 @@ enum class Estados(val start_activo: Boolean, val boton_activo: Boolean) {
  * Estados auxiliares para corutinas en el ViewModel
  * @param txt: String nombre del estado
  */
-enum class EstadosAuxiliares(val txt: String) {
-    AUX1(txt = "aux1"),
-    AUX2(txt = "aux2"),
-    AUX3(txt = "aux3"),
+
+//añadi las funciones lambda, con su respectiva funcionalidad
+enum class EstadosAuxiliares(val txt: String, val funcionLambda: (String) -> String) {
+    AUX1(txt = "aux1",funcionLambda={
+            msg -> msg
+    }),
+    AUX2(txt = "aux2", funcionLambda={
+            msg -> msg.lowercase()}),
+    AUX3(txt = "aux3",  funcionLambda = {
+            msg -> msg.uppercase()})
 }
