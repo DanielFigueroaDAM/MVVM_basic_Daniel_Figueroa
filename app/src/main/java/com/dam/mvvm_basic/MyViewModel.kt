@@ -107,7 +107,7 @@ class MyViewModel(): ViewModel() {
                 delay(1000)
             }
             Datos.numeroCuentaAtras.value = 0
-            if(estadoActual.value == Estados.ADIVINANDO){
+            if(estadoActual.value == Estados.ADIVINANDO){ // En el caso que siga sin acertar vuelve al inicio
                 estadoActual.value = Estados.INICIO
             }
 
