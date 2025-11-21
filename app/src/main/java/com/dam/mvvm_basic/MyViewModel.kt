@@ -7,6 +7,11 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 
+
+
+
+
+//Para realizar este ejercicio se modifico todas las llamadas a la clase en la UI
 object MyViewModel : ViewModel(){ // cambiamos la "class" por "object"
 
     // etiqueta para logcat
