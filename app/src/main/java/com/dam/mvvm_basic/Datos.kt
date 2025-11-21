@@ -45,12 +45,12 @@ enum class Estados(val start_activo: Boolean, val boton_activo: Boolean) {
  */
 
 //añadi las funciones lambda, con su respectiva funcionalidad
-enum class EstadosAuxiliares(val txt: String, val funcionLambda: (String) -> String) {
-    AUX1(txt = "aux1",funcionLambda={
+enum class EstadosAuxiliares(val txt: String, val funcionLambda: (String) -> String) { // ponemos como atributo la funcion lamda q ue devuelve y recoge un String
+    AUX1(txt = "aux1",funcionLambda={ // Esta funcion solo devuelve lo recogido
             msg -> msg
     }),
-    AUX2(txt = "aux2", funcionLambda={
+    AUX2(txt = "aux2", funcionLambda={ //Esta funcion pasa a minusculas el mensaje
             msg -> msg.lowercase()}),
-    AUX3(txt = "aux3",  funcionLambda = {
+    AUX3(txt = "aux3",  funcionLambda = { // Esta funcion pasa a mayusculas el mensaje
             msg -> msg.uppercase()})
 }
