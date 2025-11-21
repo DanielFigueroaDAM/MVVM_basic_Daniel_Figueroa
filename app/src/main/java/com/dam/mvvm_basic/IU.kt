@@ -24,6 +24,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
 import androidx.compose.runtime.collectAsState
+import androidx.compose.ui.tooling.preview.Preview
+
 
 /**
  * Interfaz de usuario
@@ -56,6 +58,10 @@ fun IU(miViewModel: MyViewModel) {
                 // creo un boton amarillo
                 Boton(miViewModel, Colores.CLASE_AMARILLO)
             }
+            // cuadro de texto para la cuenta atrás
+            Text(
+                text = Datos.numeroCuentaAtras.collectAsState().value.toString()
+            )
         }
         // creao boton Start
         Boton_Start(miViewModel, Colores.CLASE_START)
@@ -128,6 +134,7 @@ fun Boton_Start(miViewModel: MyViewModel, enum_color: Colores) {
         onClick = {
             Log.d(TAG_LOG, "Dentro del Start - Estado: ${miViewModel.estadoActual.value.name}")
             miViewModel.crearRandom()
+            Datos.currentEstadoAuxiliar.value.funcionLambda
         },
         modifier = Modifier
             .size((100).dp, (40).dp)

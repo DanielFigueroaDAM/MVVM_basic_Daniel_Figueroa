@@ -1,12 +1,19 @@
 package com.dam.mvvm_basic
 
+import android.util.Log
 import androidx.compose.ui.graphics.Color
+import androidx.lifecycle.viewmodel.compose.viewModel
+import kotlinx.coroutines.flow.MutableStateFlow
 
 /**
  * Clase para almacenar los datos del juego
  */
 object Datos {
     var numero = 0
+
+    var numeroCuentaAtras = MutableStateFlow(0)
+
+    var currentEstadoAuxiliar = MutableStateFlow(EstadosAuxiliares.AUX1)
 }
 
 /**
@@ -41,8 +48,14 @@ enum class Estados(val start_activo: Boolean, val boton_activo: Boolean) {
  * Estados auxiliares para corutinas en el ViewModel
  * @param txt: String nombre del estado
  */
-enum class EstadosAuxiliares(val txt: String) {
-    AUX1(txt = "aux1"),
-    AUX2(txt = "aux2"),
-    AUX3(txt = "aux3"),
+enum class EstadosAuxiliares(val txt: String, val funcionLambda: (viewModel: MyViewModel) -> Unit) {
+    AUX1(txt = "aux1",funcionLambda={
+            viewModel ->
+        Log.d("Estado auxiliar","Esperando")
+    }),
+    AUX2(txt = "aux2", funcionLambda={
+            viewModel -> viewModel.cuentaAtras()}),
+    AUX3(txt = "aux3",  funcionLambda = {
+        viewModel ->
+        Log.d("Estado auxiliar","Esperando")})
 }

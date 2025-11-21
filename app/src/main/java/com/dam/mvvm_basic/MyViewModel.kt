@@ -34,6 +34,8 @@ class MyViewModel(): ViewModel() {
         // cambiamos estado, por lo tanto la IU se actualiza
         estadoActual.value = Estados.GENERANDO
         _numbers.value = (0..3).random()
+        //Cambiamos el estado auxiliar, que será quien ejecute la currutina
+        Datos.currentEstadoAuxiliar.value = EstadosAuxiliares.AUX2
         Log.d(TAG_LOG, "creamos random ${_numbers.value} - Estado: ${estadoActual.value}")
         actualizarNumero(_numbers.value)
     }
@@ -90,4 +92,15 @@ class MyViewModel(): ViewModel() {
             delay(1500)
         }
     }
+
+    fun cuentaAtras(){
+        viewModelScope.launch {
+            for (i in 5..1){
+                Datos.numeroCuentaAtras.value = i
+
+            }
+        }
+    }
+
+
 }
