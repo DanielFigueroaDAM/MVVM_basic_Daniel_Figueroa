@@ -41,6 +41,7 @@ fun IU() {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.SpaceAround)
     {
+        // antes se pasaba por parametro la instancia, ahora ya no
         Column {
             Row {
                 // creo un boton rojo
